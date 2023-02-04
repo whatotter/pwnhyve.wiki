@@ -16,7 +16,12 @@ reboot the pi again
 
 # installing
 git clone the repository:  
-`git clone https://github.com/nototter/artemis && cd artemis`
+`git clone https://github.com/nototter/pwnhyve && cd pwnhyve`
+
+[install bettercap](https://github.com/bettercap/bettercap); compile from source or something
+
+install requirements:
+`pip install -r requirements.txt`
 
 setup usb and ssh (ssh is subject to change)
 ```
