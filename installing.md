@@ -1,6 +1,8 @@
 installing is very easy (i think)  
 dont use this until the project has been renamed to pwnhyve  
 artemis = pwnhyve   
+PLEASE let me know if you have any issues with the installation  
+im so tired its not even funny  
 
 # kernel stuff
 first, update your kernel:  
