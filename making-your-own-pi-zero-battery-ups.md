@@ -13,7 +13,7 @@ i am not responsible for your bad soldering and any battery explosions; you are 
 things you will need:
 - a multimeter
 - a [134n3p](https://www.amazon.com/ALAMSCN-Converter-Lithium-Charging-Protection/dp/B08L6FYFNP)
-  - if you dont have a 134n3p, you can harvest it from a powerbank; scroll to bottom of page
+  - if you dont have a 134n3p, you can harvest it from a powerbank; [scroll to bottom of page](https://github.com/nototter/pwnhyve/wiki/making-your-own-pi-zero-battery-ups#harvesting-a-power-supply-module-from-a-powerbank)
 - a [3.7v battery with more than 200mah (HAS to be 3.7v)](https://www.amazon.com/KBT-3-7V-400mAh-Li-Polymer-Battery/dp/B09SV34ZJC)
 - a soldering iron with required tools (i recommend the pinecil but usually any other would work)
 - a will to live
