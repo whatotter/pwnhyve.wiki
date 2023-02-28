@@ -14,7 +14,10 @@ things you will need:
 - a multimeter
 - a [134n3p](https://www.amazon.com/ALAMSCN-Converter-Lithium-Charging-Protection/dp/B08L6FYFNP)
   - if you dont have a 134n3p, you can harvest it from a powerbank; [scroll to bottom of page](#harvesting-a-power-supply-module-from-a-powerbank)
-- a [3.7v battery with more than 200mah (HAS to be 3.7v)](https://www.amazon.com/KBT-3-7V-400mAh-Li-Polymer-Battery/dp/B09SV34ZJC)
+- a [3.7v battery with more than 100mah (HAS to be 3.7v)](https://www.amazon.com/KBT-3-7V-400mAh-Li-Polymer-Battery/dp/B09SV34ZJC)
+  - a rule of thumb: around 25mah lasts around 5 minutes with a pi (full blast i think) (0.25 amp average); 100mah lasts around 20-30 minutes, you know the rest
+  - you can get decently sized batteries from drones; you can buy batteries for drones too, since most of them are 3.7v circuits
+  - prefer SLIM batteries; it will get you later on with size
 - a soldering iron with required tools (i recommend the pinecil but usually any other would work)
 - a will to live
 - probably some eye protection
@@ -30,25 +33,33 @@ rip off the battery's JST header and strip the wire to expose the copper strands
 
 a light might come on if your battery came pre-charged, if it doesn't then use the micro-usb header to charge the battery for a bit; leave it for 3-10 minutes if charging  
 
-grab your multimeter and make sure that the positive and negative power leads on the usb are showing approx 5v; 5.1v and 4.9v is relatively fine  
-
-if its not showing about 5v then the voltage is only chosen by power negotiation or by when its is actually being used; you can take the risk and keep going, or give up now and try to find a 134N3P that does constant 5V
+grab your multimeter and make sure that the usb positive side is showing approx 5v; 5.1v and 4.9v is relatively fine  
+(!!!STILL CONTINUE IF ITS NOT 5V!!!)  
 
 now grab your phone charger, or something that uses usb to power itself, and plug it into the female usb a header  
 if it were to be a phone, it should say that its charging  
 
-if you had the issue of the N3P not giving constant 5v, check again with your multimeter; if it says 5v then your n3p is not broken and it might still work; if its below 5v, it's a broken N3P
-
 ### the "fun" part
 1. unplug your battery (gotta have some sort of safety)  
 2. desolder the female usb header  
+ 
+![image](https://user-images.githubusercontent.com/42103041/221728083-61ab865a-328c-40b4-a0c5-83770a098001.png)
+
 3. solder the ground wire to the far right (looking from the back), then split your power wire into 2 even ends and strip both ends so you have 2 wires, both with wire sticking out  
 5. solder your switch to the wires, and then solder your wire with the switch to the far left (also looking from the back) of the N3P
+(queue my shitty soldering)
 
-![image](https://user-images.githubusercontent.com/42103041/218296527-d33d39e3-daf2-42d2-a4fa-8944000e2adc.png)
+![image](https://user-images.githubusercontent.com/42103041/221729301-459bb5e9-f113-4220-a8f6-c39560f840f6.png)
+
+
 
 plug in your battery once everything is soldered and switch the switch  
-grab your multimeter again and make sure that the positive wire is outputting 5v and you didnt mix up the wires
+grab your multimeter again and make sure that the positive output (the pi's) side is outputting 5v and you didnt mix up the wires
+
+if its not showing 5v then the voltage is only chosen by power negotiation or by when its is actually being used; you can take the risk and keep going, or give up now and try to find a 134N3P that does constant 5V (i did the first option and got lucky)  
+
+![image](https://user-images.githubusercontent.com/42103041/221729018-c21567c1-77a9-4463-ad8c-22dd19a54bf1.png)
+
 
 # wiring it to the pi
 there is 2 ways of doing this; power via GPIO pins or by USB  
@@ -66,11 +77,11 @@ hotglue the 134n3p to one side of the spacer (if your using the 3d printed space
 
 ![image](https://user-images.githubusercontent.com/42103041/218323933-8122e921-6cd6-4fcb-a214-2b36c49c6604.png)
 
-for a power via usb setup, it would look like this  
+for a power via usb setup, it would MAYBE look like this  
 
 ![image](https://user-images.githubusercontent.com/42103041/218324294-6b23d3be-4a89-4429-bfca-e110842da725.png)  
 
-you can change where the switch is though  
+you can change how you want it though, and you don't need to use my spacer; the iuniker usb stem has a acrylic "case" that you can use as a spacer  
 
 if you dont have a 3d printer, use kapton tape or double sided tape to keep the 134n3p, battery, switch, and wires in place
 
@@ -82,6 +93,25 @@ if it does, congrats! you now have a 10 dollar battery that is probably not that
 - you can try connecting microusb power to the N3P and seeing if it works then, or just charge the battery
 - some N3Ps dont support charging and discharging at the same time; try charging the battery for a while
 - check your solder joints, and check for any shorts
+
+# my work
+i "followed" everything on this tutorial
+with the iuniker stem, i soldered the 5v output of the n3p to the 5v pogo pin on the stem; the negative to the gnd side of the pogo pin  
+i put the switch next to the pogo pin, the battery in the middle, and the n3p angled at the rear of the stem  
+
+![image](https://user-images.githubusercontent.com/42103041/221730210-98161bc6-1caf-4976-9061-099c8d6ec7d1.png)
+![image](https://user-images.githubusercontent.com/42103041/221731946-3b09a8b1-caaa-4406-9cb2-66ad892f3631.png)
+
+with this configuration, the pi zero goes from 11mm (0.4in) to a chonky 30mm (1.2in); should still be enough to fit in your pocket, but still very thick; you can slim it down by NOT using the iuniker stem, which adds 6mm, and finding a slimmer battery; this battery i'm using is 500mah and comes around 12mm  
+in total:  
+
+the battery + stem: 6 + 12 = 18mm thick  
+battery and stem + pi zero: 18 + 11 = 29mm thickness  
+
+battery w/o stem = around 12-13mm (will use 13mm)  
+battery w/o stem + pi zero: 13 + 11 = 24mm  
+
+the bigger the mah, the bigger the battery will be, the thicker the pi will be
 
 # harvesting a power supply module from a powerbank
 if you already finished, you dont have to read this
