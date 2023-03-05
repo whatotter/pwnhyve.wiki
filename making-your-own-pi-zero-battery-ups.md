@@ -1,6 +1,5 @@
 while paying 30ish dollars for a ups battery is safer, this is like 5-15 bucks and very unsafe (depending on your work)  
-this is all highly theoretical, i have my stuff on order and i am currently waiting for it to come  
-so far i dont see why it would go wrong  
+~this is all highly theoretical, i have my stuff on order and i am currently waiting for it to come~ **it works perfectly fine, actually is safe**  
 
 ***
 
@@ -72,6 +71,8 @@ once you've chosen what you'd like, solder the output wires to the spots you've 
 
 for the people with 3d printers or resin printers or anything of that matter, you can "prettify" and not have to hot glue all the stuffs onto the pi zero: (stl file will be uploaded to a cdn eventually)  
 for the people without 3d printers, you could use a cut piece of 3mm thick wood, or a cut perf board, or if you bought the iuniker usb stem, an acrylic "spacer" comes with it  
+
+wrap your 134n3p in kapton tape to prevent shorts
 
 hotglue the 134n3p to one side of the spacer (if your using the 3d printed spacer, the one with the notch on the right) with the micro usb header facing DOWN  
 
