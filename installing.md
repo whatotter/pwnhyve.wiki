@@ -9,7 +9,7 @@ install re4son kernel
 ```
 sudo su
 cd /usr/local/src
-wget -O re4son-kernel_current.tar.xz https://re4son-kernel.com/download/re4son-kernel-current/
+wget  -O re4son-kernel_current.tar.xz https://re4son-kernel.com/download/re4son-kernel-current/
 tar -xJf re4son-kernel_current.tar.xz
 cd re4son-kernel_4*
 ./install.sh
