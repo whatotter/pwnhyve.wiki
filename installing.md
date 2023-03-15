@@ -4,33 +4,41 @@ artemis = pwnhyve
 PLEASE let me know if you have any issues with the installation  
 im so tired its not even funny  
 
-# kernel stuff
-install re4son kernel
-```
-sudo su
-cd /usr/local/src
-wget  -O re4son-kernel_current.tar.xz https://re4son-kernel.com/download/re4son-kernel-current/
-tar -xJf re4son-kernel_current.tar.xz
-cd re4son-kernel_4*
-./install.sh
-```
-go through the installation, then restart ur pi
+# OS
+get kali linux arm: https://www.kali.org/get-kali/#kali-arm  
+do NOT get anything else but the raspberry pi zero (2) images; no pitail, no p4wnp1 aloa, just the image without anything else  
+once done flashing, boot to it on your raspi and log in (this will take 1-10ish minutes since the pi is slow)  
 
-setup dwc2 and dtoverlay, for the usb hid gadget  
+log into wifi using `nmtui` in the terminal  
+once done, remove xfce to reduce cpu usage: `sudo apt purge --autoremove kali-desktop-xfce` - you might have to reboot the pi by unplugging it
+
+# kernel stuff
+update and upgrade the pi  
 ```
-echo \"dtoverlay=dwc2\" | sudo tee -a /boot/config.txt
-echo \"dwc2\" | sudo tee -a /etc/modules
+sudo apt update
+sudo apt upgrade
+```  
+
+setup dwc2 and dtoverlay, for the usb hid gadget and spi  
+```
+echo dtoverlay=dwc2 | sudo tee -a /boot/config.txt
+echo dwc2 | sudo tee -a /etc/modules
+echo dtparam=spi=on | sudo tee -a /boot/config.txt
 ```
 reboot the pi again  
 
 # installing
+`sudo su`
+
 git clone the repository:  
 `git clone https://github.com/nototter/pwnhyve && cd pwnhyve`
 
-[install bettercap](https://github.com/bettercap/bettercap); compile from source or something
-
 install requirements:
-`pip install -r requirements.txt`
+`pip install -r requirements.txt`  
+then do:  
+```
+sudo apt-get install python3-smbus wiringpi bettercap
+```
 
 setup usb and ssh (ssh is subject to change)
 ```
@@ -47,10 +55,14 @@ for example:
 # stuff n code n stuff
 /bin/pwnhyveusb
 exit 0
+```  
+for cron:  
+```
+echo "@reboot /bin/pwnhyveusb" | sudo tee -a /etc/crontab
 ```
 
 ### making pwnhyve to start on boot
-i used systemctl since i can just do `systemctl restart pwnhyve` and it auto restarts
+i used systemctl since i can just do `systemctl restart pwnhyve` and it auto restarts  
 you can use rc.local but it wont work as well
 
 ~~make a file in /bin/ called `pwnhyveStart`~~
@@ -64,10 +76,12 @@ chmod +x /bin/pwnhyveStart
 nano /bin/pwnhyveStart
 ```
 
-replace all `%cwd%` in the file with your pwd value
-eventually ill make it use variables, maybe
+replace all `%cwd%` in the file with your pwd value  
+eventually ill make it use variables and auto figure it out
 
-now for the final part
+save and exit
+
+### now for the final part
 
 ```
 cp ./core/installation/pwnhyve.service /etc/systemd/system/
