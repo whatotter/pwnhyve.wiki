@@ -13,7 +13,7 @@ things you will need:
 - a multimeter
 - a [134n3p](https://www.amazon.com/ALAMSCN-Converter-Lithium-Charging-Protection/dp/B08L6FYFNP)
   - if you dont have a 134n3p, you can harvest it from a powerbank; [scroll to bottom of page](#harvesting-a-power-supply-module-from-a-powerbank)
-- a [3.7v battery with more than 100mah (HAS to be 3.7v)](https://www.amazon.com/KBT-3-7V-400mAh-Li-Polymer-Battery/dp/B09SV34ZJC)
+- a [3.7v battery with more than 100mah (HAS to be 3.7v)](https://www.amazon.com/Battery-Compatible-Nintendo-Switch-Joy-Controller/dp/B088Y81BX1)
   - a rule of thumb: around 25mah lasts around 5 minutes with a pi (full blast i think) (0.25 amp average); 100mah lasts around 20-30 minutes, you know the rest
   - you can get decently sized batteries from drones; you can buy batteries for drones too, since most of them are 3.7v circuits
   - prefer SLIM batteries; it will get you later on with size
