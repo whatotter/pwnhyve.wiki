@@ -55,7 +55,7 @@ if it were to be a phone, it should say that its charging
 plug in your battery once everything is soldered and switch the switch  
 grab your multimeter again and make sure that the positive output (the pi's) side is outputting 5v and you didnt mix up the wires
 
-if its not showing 5v then the voltage is only chosen by power negotiation or by when its is actually being used; you can take the risk and keep going, or give up now and try to find a 134N3P that does constant 5V (i did the first option and got lucky)  
+if its not showing 5v then the voltage is only chosen by power negotiation or by when its is actually being used; ~you can take the risk and keep going, or give up now and try to find a 134N3P that does constant 5V (i did the first option and got lucky)~ *FIXABLE WITH https://www.amazon.com/gp/product/B07L76KLRY?psc=1*  
 
 ![image](https://user-images.githubusercontent.com/42103041/221729018-c21567c1-77a9-4463-ad8c-22dd19a54bf1.png)
 
