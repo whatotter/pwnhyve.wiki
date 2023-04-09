@@ -47,12 +47,15 @@ setup usb and ssh (ssh is subject to change)
 ```
 sudo cp ./core/installation/pwnhyveusb /bin/ && sudo chmod +x /bin/pwnhyveusb
 sudo cp ./core/installation/pwnhyvessh /bin/ && sudo chmod +x /bin/pwnhyvessh
+mkdir /mnt/otterusb
 ```
 
 make little usb .bin file - this will show up when usb mass storage  
 feel free to edit the size  
+size values are in kilobytes  
 ```
-sudo dd if=/dev/zero of=/piusb.bin bs=512 count=2880
+sudo dd if=/dev/zero of=/piusb.bin bs=65535 count=65535 
+mkdosfs /piusb.bin
 ```
 
 ### usb module run on boot
