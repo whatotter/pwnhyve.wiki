@@ -19,11 +19,14 @@ sudo apt update
 sudo apt upgrade
 ```  
 
+!!!!!!!!MAKE SURE YOU ARE ROOT!!!!!!!!!!!
+
 setup dwc2 and dtoverlay, for the usb hid gadget and spi  
 ```
 echo dtoverlay=dwc2 | sudo tee -a /boot/config.txt
 echo dwc2 | sudo tee -a /etc/modules
 echo dtparam=spi=on | sudo tee -a /boot/config.txt
+echo "libcomposite" | sudo tee -a /etc/modules
 ```
 reboot the pi again  
 
@@ -44,6 +47,12 @@ setup usb and ssh (ssh is subject to change)
 ```
 sudo cp ./core/installation/pwnhyveusb /bin/ && sudo chmod +x /bin/pwnhyveusb
 sudo cp ./core/installation/pwnhyvessh /bin/ && sudo chmod +x /bin/pwnhyvessh
+```
+
+make little usb .bin file - this will show up when usb mass storage  
+feel free to edit the size  
+```
+sudo dd if=/dev/zero of=/piusb.bin bs=512 count=2880
 ```
 
 ### usb module run on boot
