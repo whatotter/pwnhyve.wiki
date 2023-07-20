@@ -9,8 +9,8 @@ get kali linux arm: https://www.kali.org/get-kali/#kali-arm
 do NOT get anything else but the raspberry pi zero (2) images; no pitail, no p4wnp1 aloa, just the image without anything else  
 once done flashing, boot to it on your raspi and log in (this will take 1-10ish minutes since the pi is slow)  
 
-log into wifi using `nmtui` in the terminal  
-once done, remove xfce to reduce cpu usage: `sudo apt purge --autoremove kali-desktop-xfce` - you might have to reboot the pi by unplugging it
+log into wifi using `nmtui` in the terminal, and setup ssh: `sudo systemctl enable ssh`  
+once done, remove xfce to reduce cpu usage: `sudo apt purge xfce4* lightdm*` - you might have to reboot the pi by unplugging it
 
 # kernel stuff
 update and upgrade the pi  
