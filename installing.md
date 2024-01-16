@@ -40,13 +40,12 @@ install requirements:
 `pip install -r requirements.txt`  
 then do:  
 ```
-sudo apt-get install python3-smbus wiringpi bettercap
+sudo apt-get install python3-smbus bettercap
 ```
 
 setup usb and ssh (ssh is subject to change)
 ```
 sudo cp ./core/installation/pwnhyveusb /bin/ && sudo chmod +x /bin/pwnhyveusb
-sudo cp ./core/installation/pwnhyvessh /bin/ && sudo chmod +x /bin/pwnhyvessh
 mkdir /mnt/otterusb
 ```
 
