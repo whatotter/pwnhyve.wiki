@@ -1,3 +1,6 @@
+# PLEASE DONT DO THIS. A PCB IS IN THE WORKS AND SO IS SIMPLER WAYS.
+#  IF YOU WERE TO CONTINUE DOING THIS, YOU ARE AT YOUR OWN HANDS.
+
 while paying 30ish dollars for a ups battery is safer, this is like 5-15 bucks and very unsafe (depending on your work)  
 ~this is all highly theoretical, i have my stuff on order and i am currently waiting for it to come~ **it works perfectly fine, actually is safe**  
 
