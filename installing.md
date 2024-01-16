@@ -43,7 +43,7 @@ then do:
 sudo apt-get install python3-smbus bettercap
 ```
 
-setup usb and ssh (ssh is subject to change)
+setup usb
 ```
 sudo cp ./core/installation/pwnhyveusb /bin/ && sudo chmod +x /bin/pwnhyveusb
 mkdir /mnt/otterusb
