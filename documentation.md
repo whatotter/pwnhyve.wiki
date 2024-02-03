@@ -1,7 +1,6 @@
 # core.SH1106.screen
-## ```class usbRunPercentage(draw, disp, image, flipped=False)```
 <details>
-<summary>expand</summary>
+<summary><code>class usbRunPercentage(draw, disp, image, flipped=False)</code></summary>
 
 usually used for usb payloads (hence the name), but is basically a screen console with a percentage on the right side
 
@@ -27,9 +26,8 @@ set the percentage as an integer, also automatically updating the screen
 </details>
 
 
-## `class screenConsole(draw, disp, image, flipped=False, autoUpdate=True)`
 <details>
-<summary>expand</summary>
+<summary><code>class screenConsole(draw, disp, image, flipped=False, autoUpdate=True)</code></summary>
 a screen console (wow!)
 
 ### `screenConsole.start()`
@@ -50,37 +48,37 @@ yeah
 
 </details>
 
-## `waitForKey(GPIO, debounce=True)`
+### `waitForKey(GPIO, debounce=True)`
 wait for the user to enter a key on the display, and then return the pin  
 enabling debounce is highly recommended
 
-## `checkIfKey(GPIO)`
+### `checkIfKey(GPIO)`
 check if a key is pressed, and return `True` if there is a key being pressed  
 if there isn't a key being pressed, return `False`
 
-## `getKey(GPIO)`
+### `getKey(GPIO)`
 similar to `checkIfKey`, except this returns the key pin when there is a key being pressed  
 again, if there isn't a key being pressed, return `False`
 
-## `showImage(disp, directory)`
+### `showImage(disp, directory)`
 show a bitmap image to the screen (wow!)  
 the bitmap image is not resized, so it's best to make sure the bitmap image is B/W and 128x64
 
-## `fullClear(draw)`
+### `fullClear(draw)`
 draws the entire screen with a black rectangle, clearing it for you to draw text again  
 very very useful for drawing new frames
 
-## `screenShow(disp, image, flipped=False, stream=False)`
+### `screenShow(disp, image, flipped=False, stream=False)`
 one of the most vital functions in pwnhyve - this shows the buffered image and writes it to the screen and the stream  
 if you don't want your frame to be sent over the remote control stream, set `stream` to `False`
 
-## `enterText(draw, disp, image, GPIO, flipped=False, secret=False)`
+### `enterText(draw, disp, image, GPIO, flipped=False, secret=False)`
 spawns a tiny keyboard for the user to enter text - useful for asking user input  
 if the text the enter uses is sensitive (password, api key,) you should set `secret` to `True`
 still heavily WIP fyi  
 returns the string the user set  
 
-## `menu(draw, disp, image, choices, GPIO, flipped=False, caption=None, disableBack=False)`
+### `menu(draw, disp, image, choices, GPIO, flipped=False, caption=None, disableBack=False)`
 also one of the most vital functions in pwnhyve  
 this asks the user to select a choice from a list of choices (that you give to the function), returning what the user chose  
 if you need to set context for it/a caption, set the `caption` kwarg to a string  
