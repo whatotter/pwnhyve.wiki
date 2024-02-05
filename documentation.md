@@ -2,7 +2,9 @@
 <details>
 <summary><code>class usbRunPercentage(draw, disp, image, flipped=False)</code></summary>
 
-usually used for usb payloads (hence the name), but is basically a screen console with a percentage on the right side
+usually used for usb payloads (hence the name), but is basically a screen console with a percentage on the right side  
+to use, initiate the class (`a = usbRunPercentage(draw, disp, image)`) and then do .start() (`a.start()`)  
+to exit, just do `a.exit()`
 
 ### `usbRunPercentage.start()`
 starts the screen writing daemon (this will undergo a rewrite, but you don't have to worry about that)
@@ -29,6 +31,9 @@ set the percentage as an integer, also automatically updating the screen
 <details>
 <summary><code>class screenConsole(draw, disp, image, flipped=False, autoUpdate=True)</code></summary>
 a screen console (wow!)
+
+# to use, initiate the class (`a = screenConsole(draw, disp, image)`) and then do .start() (`a.start()`)  
+# to exit, just do `a.exit()`
 
 ### `screenConsole.start()`
 same as `usbRunPercentage.start()`, automatically updating the display  
