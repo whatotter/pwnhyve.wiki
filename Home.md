@@ -1,6 +1,6 @@
 welcome
 
-while i should probably be working on the project itself and not this, i will do it anyways
+if you need help, ask in the discord: https://discord.gg/HdPKgHQj
 
 this wiki will have stuff on installing and explaining plugins and how to make yours n stuff
 
