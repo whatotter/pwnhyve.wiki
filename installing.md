@@ -23,6 +23,8 @@ sudo apt upgrade
 
 setup dwc2 and dtoverlay, for the usb hid gadget and spi  
 ```
+sudo su
+
 echo dtoverlay=dwc2 | sudo tee -a /boot/config.txt
 echo dwc2 | sudo tee -a /etc/modules
 echo dtparam=spi=on | sudo tee -a /boot/config.txt
@@ -34,7 +36,7 @@ reboot the pi again
 `sudo su`
 
 git clone the repository:  
-`git clone https://github.com/nototter/pwnhyve && cd pwnhyve`
+`git clone https://github.com/whatotter/pwnhyve && cd pwnhyve`
 
 install requirements:
 `pip install -r requirements.txt`  
