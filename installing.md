@@ -10,7 +10,9 @@ do NOT get anything else but the raspberry pi zero (2) images; no pitail, no p4w
 once done flashing, boot to it on your raspi and log in (this will take 1-10ish minutes since the pi is slow)  
 
 log into wifi using `nmtui` in the terminal, and setup ssh: `sudo systemctl enable ssh`  
-once done, remove xfce to reduce cpu usage: `sudo apt purge xfce4* lightdm*` - you might have to reboot the pi by unplugging it
+once done, remove xfce to reduce cpu usage: `sudo apt purge xfce4* lightdm*`
+
+**reboot the pi**
 
 # kernel stuff
 ~~update and upgrade the pi~~ DON'T UPGRADE THE PI!!!! THIS WILL BREAK ABSOLUTELY EVERYTHING!!!
@@ -26,28 +28,25 @@ echo dwc2 | sudo tee -a /etc/modules
 echo dtparam=spi=on | sudo tee -a /boot/config.txt
 echo "libcomposite" | sudo tee -a /etc/modules
 ```
-reboot the pi again  
-
-# installing
-`sudo su`
 
 git clone the repository:  
-`git clone https://github.com/whatotter/pwnhyve && cd pwnhyve`
+```
+git clone https://github.com/whatotter/pwnhyve && cd pwnhyve
+```
 
 install requirements:
-`pip install -r requirements.txt`  
-then do:  
 ```
+pip install -r requirements.txt
 sudo apt-get install python3-smbus bettercap
-```
+```  
 
-setup usb
+setup usb modules
 ```
 sudo cp ./core/installation/pwnhyveusb /bin/ && sudo chmod +x /bin/pwnhyveusb
 mkdir /mnt/otterusb
 ```
 
-make little usb .bin file - this will show up when usb mass storage  
+make little usb drive file - this will show up when usb mass storage  
 feel free to edit the size  
 size values are in kilobytes  
 ```
