@@ -13,11 +13,7 @@ log into wifi using `nmtui` in the terminal, and setup ssh: `sudo systemctl enab
 once done, remove xfce to reduce cpu usage: `sudo apt purge xfce4* lightdm*` - you might have to reboot the pi by unplugging it
 
 # kernel stuff
-update and upgrade the pi  
-```
-sudo apt update
-sudo apt upgrade
-```  
+~~update and upgrade the pi~~ DON'T UPGRADE THE PI!!!! THIS WILL BREAK ABSOLUTELY EVERYTHING!!!
 
 !!!!!!!!MAKE SURE YOU ARE ROOT!!!!!!!!!!!
 
