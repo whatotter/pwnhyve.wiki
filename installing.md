@@ -27,7 +27,7 @@ update the system aswell pls
 
 4. Setup special SPI pins
     ```
-    dtc -I dts -O dtb -o 3spi.dtbo ./core/installation/spi-cs-extend.dts
+    dtc -I dts -O dtb -o 3spi.dtbo ./core/install/spi-cs-extend.dts
     sudo cp 3spi.dtbo /boot/overlays/
     echo "dtoverlay=3spi" >> /boot/config.txt
     echo "dtoverlay=spi0-2cs,cs0=8,cs1=18" >> /boot/config.txt
